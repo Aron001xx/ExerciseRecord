@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- 运动类型名称输入框 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="运动类型名称"
+            android:textSize="16sp"
+            android:textColor="@color/primary_text_color"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/et_movement_type_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="请输入运动类型名称"
+            android:inputType="text"
+            android:textSize="16sp"
+            android:background="@drawable/edit_text_background"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp" />
+    </LinearLayout>
+
+    <!-- 运动类型分类输入框 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="运动分类"
+            android:textSize="16sp"
+            android:textColor="@color/primary_text_color"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/et_movement_type_category"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="请输入运动分类"
+            android:inputType="text"
+            android:textSize="16sp"
+            android:background="@drawable/edit_text_background"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp" />
+    </LinearLayout>
+
+    <!-- 运动类型描述输入框 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="描述（可选）"
+            android:textSize="16sp"
+            android:textColor="@color/primary_text_color"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/et_movement_type_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="请输入运动类型描述（可选）"
+            android:inputType="textMultiLine"
+            android:textSize="16sp"
+            android:minLines="3"
+            android:maxLines="5"
+            android:background="@drawable/edit_text_background"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 数据备份相关字符串 -->
+    <string name="data_backup_title">数据备份与恢复</string>
+    <string name="data_backup_description">备份您的运动记录数据到本地文件，或从备份文件恢复数据。</string>
+    <!-- 其他功能字符串可以在这里继续添加 -->
+</resources>

@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">Exercise Record</string>
+    
+    <!-- 底部导航栏 -->
+    <string name="nav_home">首页</string>
+    <string name="nav_stats">统计</string>
+    <string name="nav_goals">目标</string>
+    <string name="nav_settings">设置</string>
+    
+    <!-- 数据备份相关 -->
+    <string name="export_data">导出数据</string>
+    <string name="import_data">导入数据</string>
+    <string name="export_success">数据导出成功</string>
+    <string name="export_failed">数据导出失败</string>
+    <string name="import_success">数据导入成功</string>
+    <string name="import_failed">数据导入失败</string>
+    <string name="select_backup_file">选择备份文件</string>
+    <string name="backup_status_idle">准备就绪</string>
+    <string name="backup_tips">建议定期备份数据以防止数据丢失</string>
+    
+    <!-- 运动类型管理 -->
+    <string name="add_movement_type">添加运动类型</string>
+    <string name="movement_type_name">运动类型名称</string>
+    <string name="movement_type_category">运动类型分类</string>
+    <string name="movement_type_system">系统类型</string>
+    <string name="movement_type_custom">自定义类型</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    
+    <!-- 目标跟踪相关 -->
+    <string name="goal_tracking">目标跟踪</string>
+    <string name="add_goal">添加目标</string>
+    <string name="active_goals">活跃目标</string>
+    <string name="completed_goals">已完成目标</string>
+    <string name="expired_goals">已过期目标</string>
+    <string name="no_active_goals">暂无活跃目标</string>
+    <string name="no_completed_goals">暂无已完成目标</string>
+    <string name="no_expired_goals">暂无过期目标</string>
+    
+    <!-- 首页相关 -->
+    <string name="add_record">添加记录</string>
+    <string name="no_records">暂无训练记录</string>
+    
+    <!-- 设置页面 -->
+    <string name="settings">设置</string>
+    <string name="manage_movement_types">管理运动类型</string>
+    <string name="data_backup_restore">数据备份与恢复</string>
+    <string name="about">关于</string>
+    
+    <!-- 错误提示 -->
+    <string name="error">错误</string>
+    <string name="success">成功</string>
+    <string name="please_try_again">请重试</string>
+</resources>
