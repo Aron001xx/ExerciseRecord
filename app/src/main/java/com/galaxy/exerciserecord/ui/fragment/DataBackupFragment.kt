@@ -16,7 +16,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.galaxy.exerciserecord.R
-import com.galaxy.exerciserecord.databinding.FragmentDataBackupBinding
+import android.widget.Button
+import android.widget.ProgressBar
+import android.widget.TextView
 import com.galaxy.exerciserecord.repository.DataBackupManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +27,11 @@ import kotlinx.coroutines.withContext
 
 class DataBackupFragment : Fragment() {
     
-    private lateinit var binding: FragmentDataBackupBinding
+    private lateinit var rootView: View
+    private lateinit var buttonExportData: Button
+    private lateinit var buttonImportData: Button
+    private lateinit var progressBar: ProgressBar
+    private lateinit var textViewStatus: TextView
     private lateinit var dataBackupManager: DataBackupManager
     
     private companion object {
@@ -47,12 +53,18 @@ class DataBackupFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentDataBackupBinding.inflate(inflater, container, false)
-        return binding.root
+        rootView = inflater.inflate(R.layout.fragment_data_backup, container, false)
+        return rootView
     }
     
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        
+        // 初始化视图引用
+        buttonExportData = rootView.findViewById(R.id.buttonExportData)
+        buttonImportData = rootView.findViewById(R.id.buttonImportData)
+        progressBar = rootView.findViewById(R.id.progressBar)
+        textViewStatus = rootView.findViewById(R.id.textViewStatus)
         
         dataBackupManager = DataBackupManager(requireContext())
         
@@ -61,7 +73,7 @@ class DataBackupFragment : Fragment() {
     
     private fun setupListeners() {
         // 导出数据按钮点击事件
-        binding.buttonExportData.setOnClickListener {
+        buttonExportData.setOnClickListener {
             // 检查存储权限
             if (checkStoragePermission()) {
                 exportData()
@@ -71,7 +83,7 @@ class DataBackupFragment : Fragment() {
         }
         
         // 导入数据按钮点击事件
-        binding.buttonImportData.setOnClickListener {
+        buttonImportData.setOnClickListener {
             // 检查存储权限
             if (checkStoragePermission()) {
                 importData()
@@ -125,18 +137,18 @@ class DataBackupFragment : Fragment() {
      */
     private fun exportData() {
         // 显示加载状态
-        binding.progressBar.visibility = View.VISIBLE
-        binding.textViewStatus.text = "正在导出数据..."
+        progressBar.visibility = View.VISIBLE
+        textViewStatus.text = "正在导出数据..."
         
         CoroutineScope(Dispatchers.IO).launch {
             val filePath = dataBackupManager.exportAllData()
             
             withContext(Dispatchers.Main) {
                 // 隐藏加载状态
-                binding.progressBar.visibility = View.GONE
+                progressBar.visibility = View.GONE
                 
                 if (filePath != null) {
-                    binding.textViewStatus.text = "导出成功: $filePath"
+                    textViewStatus.text = "导出成功: $filePath"
                     Toast.makeText(requireContext(), "数据导出成功", Toast.LENGTH_SHORT).show()
                     
                     // 显示成功对话框
@@ -149,7 +161,7 @@ class DataBackupFragment : Fragment() {
                         .setNegativeButton("确定", null)
                         .show()
                 } else {
-                    binding.textViewStatus.text = "导出失败"
+                    textViewStatus.text = "导出失败"
                     Toast.makeText(requireContext(), "数据导出失败", Toast.LENGTH_SHORT).show()
                 }
             }
@@ -196,8 +208,8 @@ class DataBackupFragment : Fragment() {
      */
     private fun startImport(uri: Uri, overwrite: Boolean) {
         // 显示加载状态
-        binding.progressBar.visibility = View.VISIBLE
-        binding.textViewStatus.text = "正在导入数据..."
+        progressBar.visibility = View.VISIBLE
+        textViewStatus.text = "正在导入数据..."
         
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -214,10 +226,10 @@ class DataBackupFragment : Fragment() {
                 
                 withContext(Dispatchers.Main) {
                     // 隐藏加载状态
-                    binding.progressBar.visibility = View.GONE
-                    
-                    if (success) {
-                        binding.textViewStatus.text = "导入成功"
+                progressBar.visibility = View.GONE
+                
+                if (success) {
+                    textViewStatus.text = "导入成功"
                         Toast.makeText(requireContext(), "数据导入成功", Toast.LENGTH_SHORT).show()
                         
                         // 显示重启提示
@@ -227,14 +239,14 @@ class DataBackupFragment : Fragment() {
                             .setPositiveButton("确定", null)
                             .show()
                     } else {
-                        binding.textViewStatus.text = "导入失败"
+                    textViewStatus.text = "导入失败"
                         Toast.makeText(requireContext(), "数据导入失败，请检查文件格式是否正确", Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    binding.progressBar.visibility = View.GONE
-                    binding.textViewStatus.text = "导入失败: ${e.message}"
+                      progressBar.visibility = View.GONE
+                      textViewStatus.text = "导入失败: ${e.message}"
                     Toast.makeText(requireContext(), "导入过程中发生错误", Toast.LENGTH_SHORT).show()
                 }
             }

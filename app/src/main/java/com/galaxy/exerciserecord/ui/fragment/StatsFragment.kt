@@ -6,7 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import com.galaxy.exerciserecord.databinding.FragmentStatsBinding
+import android.widget.Button
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -32,8 +33,15 @@ import java.util.Locale
 import kotlin.collections.ArrayList
 
 class StatsFragment : Fragment() {
-    private var _binding: FragmentStatsBinding? = null
-    private val binding get() = _binding!!
+    private lateinit var rootView: View
+    private lateinit var buttonWeek: Button
+    private lateinit var buttonMonth: Button
+    private lateinit var buttonYear: Button
+    private lateinit var buttonAll: Button
+    private lateinit var textViewTotalWorkouts: TextView
+    private lateinit var textViewTotalDuration: TextView
+    private lateinit var textViewTotalCalories: TextView
+    private lateinit var textViewAverageFrequency: TextView
     
     private val repositoryLocator by lazy {
         RepositoryLocator.getInstance(requireContext())
@@ -47,12 +55,22 @@ class StatsFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentStatsBinding.inflate(inflater, container, false)
-        return binding.root
+        rootView = inflater.inflate(R.layout.fragment_stats, container, false)
+        return rootView
     }
     
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        
+        // 初始化视图引用
+        buttonWeek = rootView.findViewById(R.id.button_week)
+        buttonMonth = rootView.findViewById(R.id.button_month)
+        buttonYear = rootView.findViewById(R.id.button_year)
+        buttonAll = rootView.findViewById(R.id.button_all)
+        textViewTotalWorkouts = rootView.findViewById(R.id.text_view_total_workouts)
+        textViewTotalDuration = rootView.findViewById(R.id.text_view_total_duration)
+        textViewTotalCalories = rootView.findViewById(R.id.text_view_total_calories)
+        textViewAverageFrequency = rootView.findViewById(R.id.text_view_average_frequency)
         
         // 初始化图表
         initCharts()
@@ -66,7 +84,7 @@ class StatsFragment : Fragment() {
     
     private fun initCharts() {
         // 初始化训练时长柱状图
-        durationChart = binding.durationChart
+        durationChart = rootView.findViewById(R.id.durationChart)
         durationChart.apply {
             description.isEnabled = false
             setTouchEnabled(true)
@@ -83,7 +101,7 @@ class StatsFragment : Fragment() {
         }
         
         // 初始化卡路里折线图
-        caloriesChart = binding.caloriesChart
+        caloriesChart = rootView.findViewById(R.id.caloriesChart)
         caloriesChart.apply {
             description.isEnabled = false
             setTouchEnabled(true)
@@ -101,30 +119,43 @@ class StatsFragment : Fragment() {
     }
     
     private fun setupPeriodButtons() {
-        binding.btWeekly.setOnClickListener {
+        buttonWeek.setOnClickListener {
             setActiveButton(it)
             loadStatsForCurrentWeek()
         }
         
-        binding.btMonthly.setOnClickListener {
+        buttonMonth.setOnClickListener {
             setActiveButton(it)
             loadStatsForCurrentMonth()
         }
         
-        binding.btYearly.setOnClickListener {
+        buttonYear.setOnClickListener {
             setActiveButton(it)
             loadStatsForCurrentYear()
+        }
+        
+        // 为全部按钮添加点击事件（目前暂未实现对应逻辑）
+        buttonAll.setOnClickListener {
+            setActiveButton(it)
+            // 可以添加加载全部数据的逻辑
+            Toast.makeText(requireContext(), "全部数据功能开发中", Toast.LENGTH_SHORT).show()
         }
     }
     
     private fun setActiveButton(view: View) {
         // 重置所有按钮状态
-        binding.btWeekly.setBackgroundColor(resources.getColor(R.color.light_gray, null))
-        binding.btMonthly.setBackgroundColor(resources.getColor(R.color.light_gray, null))
-        binding.btYearly.setBackgroundColor(resources.getColor(R.color.light_gray, null))
+        buttonWeek.setBackgroundColor(resources.getColor(R.color.light_gray, null))
+        buttonMonth.setBackgroundColor(resources.getColor(R.color.light_gray, null))
+        buttonYear.setBackgroundColor(resources.getColor(R.color.light_gray, null))
+        buttonAll.setBackgroundColor(resources.getColor(R.color.light_gray, null))
         
         // 设置选中按钮状态
-        view.setBackgroundColor(resources.getColor(R.color.holo_blue_dark, null))
+        try {
+            view.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.primary_color))
+        } catch (e: Exception) {
+            // 如果primary_color不存在，使用默认颜色
+            view.setBackgroundColor(android.graphics.Color.BLUE)
+        }
     }
     
     private fun loadStatsForCurrentWeek() {
@@ -199,11 +230,11 @@ class StatsFragment : Fragment() {
         val averageFrequency = if (daysInPeriod > 0) totalRecords.toDouble() / daysInPeriod else 0f
         
         // 更新UI
-        binding.tvTotalRecords.text = getString(R.string.total_records_format, totalRecords)
-        binding.tvTotalDuration.text = getString(R.string.total_duration_format, totalDurationMinutes)
-        binding.tvTotalCalories.text = getString(R.string.total_calories_format, totalCalories)
-        binding.tvAverageFrequency.text = getString(R.string.average_frequency_format, 
-            String.format("%.1f", averageFrequency))
+        textViewTotalWorkouts.text = totalRecords.toString()
+        // 直接设置格式化文本，避免未解析的资源引用
+        textViewTotalDuration.text = "${totalDurationMinutes} 分钟"
+        textViewTotalCalories.text = "${totalCalories} 千卡"
+        textViewAverageFrequency.text = String.format("%.1f 次/天", averageFrequency)
         
         // 检查是否有数据
         if (exerciseRecords.isEmpty()) {
@@ -462,6 +493,6 @@ class StatsFragment : Fragment() {
     
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null
+        // 无需清理findViewById引用
     }
 }

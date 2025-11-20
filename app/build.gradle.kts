@@ -52,7 +52,9 @@ android {
         jvmTarget = "21"
     }
 }
-
+hilt{
+    enableAggregatingTask=false
+}
 dependencies {
     // 基础依赖
     implementation(libs.androidx.core.ktx)

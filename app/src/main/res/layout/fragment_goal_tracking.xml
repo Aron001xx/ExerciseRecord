@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:padding="16dp">
 
     <!-- 页面标题 -->
@@ -30,9 +29,13 @@
 
     <!-- 活跃目标区域 -->
     <LinearLayout
+        android:id="@+id/active_goals_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintTop_toBottomOf="@id/btn_add_goal"
+        app:layout_constraintBottom_toTopOf="@id/completed_goals_container"
+        app:layout_constraintVertical_weight="1">
 
         <TextView
             android:layout_width="match_parent"
@@ -45,7 +48,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_active_goals"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="match_parent"
             android:background="@android:color/white"
             android:elevation="2dp"
             android:padding="12dp"
@@ -55,7 +58,7 @@
         <TextView
             android:id="@+id/empty_active_goals"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="120dp"
             android:text="暂无进行中的目标"
             android:gravity="center"
             android:textColor="@color/text_secondary"
@@ -64,10 +67,14 @@
 
     <!-- 已完成目标区域 -->
     <LinearLayout
+        android:id="@+id/completed_goals_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:orientation="vertical"
-        android:layout_marginTop="24dp">
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/active_goals_container"
+        app:layout_constraintBottom_toTopOf="@id/expired_goals_container"
+        app:layout_constraintVertical_weight="1">
 
         <TextView
             android:layout_width="match_parent"
@@ -80,7 +87,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_completed_goals"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="match_parent"
             android:background="@android:color/white"
             android:elevation="2dp"
             android:padding="12dp"
@@ -90,7 +97,7 @@
         <TextView
             android:id="@+id/empty_completed_goals"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="120dp"
             android:text="暂无已完成的目标"
             android:gravity="center"
             android:textColor="@color/text_secondary"
@@ -99,10 +106,14 @@
 
     <!-- 过期目标区域 -->
     <LinearLayout
+        android:id="@+id/expired_goals_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:orientation="vertical"
-        android:layout_marginTop="24dp">
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/completed_goals_container"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_weight="1">
 
         <TextView
             android:layout_width="match_parent"
@@ -115,7 +126,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_expired_goals"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="match_parent"
             android:background="@android:color/white"
             android:elevation="2dp"
             android:padding="12dp"
@@ -125,10 +136,10 @@
         <TextView
             android:id="@+id/empty_expired_goals"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="120dp"
             android:text="暂无已过期的目标"
             android:gravity="center"
             android:textColor="@color/text_secondary"
             android:visibility="gone" />
     </LinearLayout>
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -10,6 +10,8 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:fillViewport="true"
+        android:paddingBottom="80dp" <!-- 为底部按钮栏留出空间 -->
         app:layout_constraintBottom_toTopOf="@id/linear_layout_buttons"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -211,6 +213,7 @@
         android:orientation="horizontal"
         android:padding="16dp"
         android:background="@android:color/white"
+        android:elevation="8dp" <!-- 添加阴影以突出底部按钮栏 -->
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">

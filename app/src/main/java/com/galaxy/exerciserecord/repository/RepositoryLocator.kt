@@ -53,8 +53,12 @@ class RepositoryLocator private constructor(private val context: Context) {
         
         /**
          * 获取RepositoryLocator实例
+         *
+         * @param context 上下文对象，用于获取应用程序上下文
+         * @return RepositoryLocator实例
          */
         fun getInstance(context: Context): RepositoryLocator {
+            // 双重检查锁定模式实现单例
             return INSTANCE ?: synchronized(this) {
                 val instance = RepositoryLocator(context.applicationContext)
                 INSTANCE = instance
@@ -62,4 +66,5 @@ class RepositoryLocator private constructor(private val context: Context) {
             }
         }
     }
+
 }

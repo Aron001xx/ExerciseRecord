@@ -6,16 +6,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.galaxy.exerciserecord.R
-import com.galaxy.exerciserecord.databinding.FragmentSettingsBinding
 
 class SettingsFragment : Fragment() {
     
-    private lateinit var binding: FragmentSettingsBinding
+    private lateinit var rootView: View
     private lateinit var sharedPreferences: SharedPreferences
+    private lateinit var settingUserProfile: LinearLayout
+    private lateinit var settingDataManagement: LinearLayout
+    private lateinit var settingMovementTypes: LinearLayout
+    private lateinit var settingNotification: LinearLayout
+    private lateinit var settingGeneral: LinearLayout
+    private lateinit var settingAbout: LinearLayout
     
     // 设置相关的键名
     companion object {
@@ -32,12 +38,15 @@ class SettingsFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentSettingsBinding.inflate(inflater, container, false)
-        return binding.root
+        rootView = inflater.inflate(R.layout.fragment_settings, container, false)
+        return rootView
     }
     
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        
+        // 初始化视图
+        initViews()
         
         // 初始化SharedPreferences
         sharedPreferences = requireContext().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -46,7 +55,7 @@ class SettingsFragment : Fragment() {
         loadSettings()
         
         // 设置个人信息项点击事件
-        binding.settingUserProfile.setOnClickListener {
+        settingUserProfile.setOnClickListener {
             try {
                 findNavController().navigate(R.id.userProfileFragment)
             } catch (e: IllegalArgumentException) {
@@ -57,6 +66,33 @@ class SettingsFragment : Fragment() {
         
         // 设置其他选项点击事件
         setupSettingOptions()
+    }
+    
+    /**
+     * 初始化视图
+     */
+    private fun initViews() {
+        settingUserProfile = rootView.findViewById(R.id.setting_user_profile) ?: createSettingLayout("个人信息")
+        settingDataManagement = rootView.findViewById(R.id.setting_data_management) ?: createSettingLayout("数据管理")
+        settingMovementTypes = rootView.findViewById(R.id.setting_movement_types) ?: createSettingLayout("运动类型")
+        settingNotification = rootView.findViewById(R.id.setting_notification) ?: createSettingLayout("通知设置")
+        settingGeneral = rootView.findViewById(R.id.setting_general) ?: createSettingLayout("通用设置")
+        settingAbout = rootView.findViewById(R.id.setting_about) ?: createSettingLayout("关于应用")
+        
+        // 设置其他选项点击事件
+        setupSettingOptions()
+    }
+    
+    /**
+     * 创建默认的设置项布局
+     */
+    private fun createSettingLayout(title: String): LinearLayout {
+        val layout = LinearLayout(requireContext())
+        layout.layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        return layout
     }
     
     /**
@@ -72,12 +108,12 @@ class SettingsFragment : Fragment() {
      */
     private fun setupSettingOptions() {
         // 数据管理设置
-        binding.settingDataManagement.setOnClickListener {
+        settingDataManagement.setOnClickListener {
             Toast.makeText(requireContext(), "数据管理功能开发中...", Toast.LENGTH_SHORT).show()
         }
         
         // 运动类型管理
-        binding.settingMovementTypes.setOnClickListener {
+        settingMovementTypes.setOnClickListener {
             try {
                 findNavController().navigate(R.id.action_settingsFragment_to_movementTypeManagementFragment)
             } catch (e: IllegalArgumentException) {
@@ -86,17 +122,17 @@ class SettingsFragment : Fragment() {
         }
         
         // 通知设置
-        binding.settingNotification.setOnClickListener {
+        settingNotification.setOnClickListener {
             Toast.makeText(requireContext(), "通知设置功能开发中...", Toast.LENGTH_SHORT).show()
         }
         
         // 通用设置
-        binding.settingGeneral.setOnClickListener {
+        settingGeneral.setOnClickListener {
             Toast.makeText(requireContext(), "通用设置功能开发中...", Toast.LENGTH_SHORT).show()
         }
         
         // 关于应用
-        binding.settingAbout.setOnClickListener {
+        settingAbout.setOnClickListener {
             Toast.makeText(requireContext(), "关于应用功能开发中...", Toast.LENGTH_SHORT).show()
         }
     }
@@ -111,7 +147,7 @@ class SettingsFragment : Fragment() {
             is Int -> editor.putInt(key, value)
             is Boolean -> editor.putBoolean(key, value)
             is Long -> editor.putLong(key, value)
-            is Double -> editor.putDouble(key, value)
+            is Double -> editor.putFloat(key, value.toFloat()) // SharedPreferences不支持Double类型，转换为Float
         }
         editor.apply()
     }

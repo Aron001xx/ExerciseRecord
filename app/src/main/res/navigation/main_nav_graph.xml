@@ -60,7 +60,6 @@
             app:popUpToInclusive="false" />
         <argument
             android:name="recordId"
-            android:defaultValue="-1"
             app:argType="long" />
     </fragment>
 
